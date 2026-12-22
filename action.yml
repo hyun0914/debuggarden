@@ -1,0 +1,42 @@
+name: Debuggarden Chomp card
+description: GitHub 공개 활동으로 자란 식충식물 Chomp 카드(SVG)를 만든다. 토큰 없이 공개 API만 쓴다.
+author: hyun0914
+branding:
+  icon: feather
+  color: green
+
+inputs:
+  username:
+    description: 카드를 만들 GitHub 유저명
+    required: false
+    default: ${{ github.repository_owner }}
+  output:
+    description: SVG를 쓸 경로 (워크플로 작업 폴더 기준)
+    required: false
+    default: debuggarden.svg
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        channel: stable
+        flutter-version: 3.47.5
+        cache: true
+
+    - name: Generate card
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        DG_USERNAME: ${{ inputs.username }}
+        DG_OUTPUT: ${{ inputs.output }}
+      run: |
+        case "$DG_OUTPUT" in
+          /*) out="$DG_OUTPUT" ;;
+          *) out="$GITHUB_WORKSPACE/$DG_OUTPUT" ;;
+        esac
+        flutter pub get
+        flutter test tool/generate_readme_card.dart \
+          --dart-define=GITHUB_USER="$DG_USERNAME" \
+          --dart-define=OUTPUT="$out"

@@ -23,6 +23,7 @@
 - **Just a username**: no login or token. It uses only the public, unauthenticated GitHub REST API.
 - **Grows with activity**: commits set the growth stage, recent pushes set its mood, stars grow flowers (up to a golden aura), followers add vines, account age adds moss and roots, and the main language picks the color breed.
 - **Shareable**: `?user=<name>` links open a result directly, and the card can be saved as a PNG (or shared on mobile).
+- **On your GitHub profile**: a GitHub Action redraws your Chomp as an SVG card every day for your profile README. See [GitHub 프로필에 Chomp 띄우기](#github-프로필에-chomp-띄우기) for the workflow.
 - **Code-drawn art**: every sprite is a character grid drawn with `CustomPainter`, with no image assets. Built with Flutter Web, with no backend and no database.
 
 ```bash
@@ -79,6 +80,66 @@ Data limits: unauthenticated requests are limited to 60 per hour per IP, and eac
 - **저장소 100개 초과**: 첫 100개만 집계하고, 화면에 그 사실을 표시합니다.
 - **공유 미리보기**: Flutter Web은 링크 공유 시 유저별 미리보기 이미지(OG 이미지)를 만들 수 없습니다. 대신 PNG 저장 기능을 제공합니다.
 
+## GitHub 프로필에 Chomp 띄우기
+
+GitHub Actions가 매일 Chomp 카드(SVG)를 새로 그려 프로필 README에 보여줍니다. 서버도 토큰도 필요 없습니다. 카드는 웹과 같은 스프라이트로 그리고, 활기참일 때는 움직입니다.
+
+1. 내 유저명과 같은 이름의 프로필 저장소(예: `octocat/octocat`)에 `.github/workflows/debuggarden.yml`을 만듭니다.
+
+   ```yaml
+   name: Debuggarden
+
+   on:
+     schedule:
+       - cron: "0 0 * * *" # 매일 09:00 (KST)
+     workflow_dispatch: # Actions 탭에서 바로 실행
+
+   permissions:
+     contents: write # 만든 카드를 커밋하기 위해
+
+   jobs:
+     chomp:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v6
+
+         - uses: hyun0914/debuggarden@main
+           with:
+             username: ${{ github.repository_owner }}
+             output: debuggarden.svg
+
+         - name: Commit card
+           run: |
+             git config user.name "github-actions[bot]"
+             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+             git add debuggarden.svg
+             if git diff --cached --quiet; then
+               echo "변경 없음"
+             else
+               git commit -m "chore: Chomp 카드 갱신"
+               git push
+             fi
+   ```
+
+2. Actions 탭에서 **Debuggarden** 워크플로를 한 번 직접 실행합니다.
+3. 프로필 `README.md`에 카드를 넣습니다.
+
+   ```markdown
+   [![내 Chomp](./debuggarden.svg)](https://github.com/hyun0914/debuggarden)
+   ```
+
+알아둘 점:
+
+- 카드는 하루에 한 번 갱신됩니다. 모습이 바뀌지 않은 날은 커밋하지 않습니다.
+- 생성 스크립트도 웹과 마찬가지로 토큰 없이 공개 API를 부릅니다. 워크플로의 `contents: write` 권한은 카드를 커밋할 때만 씁니다.
+- 실행 환경의 IP가 호출 제한에 걸려 일부 데이터(커밋 수 등)를 못 불러오면, 이미 있는 카드를 근사치로 덮어쓰지 않고 그대로 둡니다. 프로필 자체를 못 불러오면 그날 실행은 실패로 끝납니다.
+- 로컬에서 만들어 보려면:
+
+  ```bash
+  flutter test tool/generate_readme_card.dart \
+    --dart-define=GITHUB_USER=octocat --dart-define=OUTPUT=debuggarden.svg
+  ```
+
 ## 실행하기
 
 Flutter(stable, Dart 3.13 이상)가 필요합니다. 이 프로젝트는 웹 전용입니다.
@@ -133,9 +194,11 @@ lib/
   ui/
     painter/                # 스프라이트 격자, 팔레트, 장면 합성, CustomPainter
     home/  result/          # 입력 화면, 결과 화면(카드, 성장 기록)
-    export/                 # PNG 캡처, 웹 다운로드·공유 (dart:js_interop)
+    export/                 # PNG 캡처, 웹 다운로드·공유, README용 SVG 카드
     debug/                  # 스프라이트 갤러리
 tool/generate_icons.dart    # 아이콘 생성기
+tool/generate_readme_card.dart  # 프로필 README용 SVG 카드 생성기
+action.yml                  # 위 생성기를 돌리는 GitHub Action
 test/                       # 도메인·데이터·UI 테스트
 ```
 
