@@ -67,7 +67,10 @@ void main() {
 
   test('품종: 전용 품종 / 없는 언어 / 언어 없음', () {
     expect(notesFor(stats(lang: 'Dart'))['품종']!.body, contains('Dart 품종'));
-    expect(notesFor(stats(lang: 'Kotlin'))['품종']!.body, contains('전용 품종 준비 중'));
+    expect(
+      notesFor(stats(lang: 'Haskell'))['품종']!.body,
+      contains('전용 품종 준비 중'),
+    );
     expect(notesFor(stats(lang: null))['품종']!.body, contains('주 언어가 없어'));
   });
 

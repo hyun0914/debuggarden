@@ -132,6 +132,40 @@ const Map<Breed, PlantPalette> breedPalettes = {
     body: Color(0xFF29B6F6),
     bodyLight: Color(0xFFB3E5FC),
   ),
+  // Kotlin: 보라
+  Breed.kotlin: PlantPalette(
+    bodyDark: Color(0xFF4A148C),
+    body: Color(0xFF8E24AA),
+    bodyLight: Color(0xFFCE93D8),
+  ),
+  // Swift: 주홍. 빨간 입이 묻혀서 입은 보라 계열로.
+  Breed.swift: PlantPalette(
+    bodyDark: Color(0xFFBF360C),
+    body: Color(0xFFF4511E),
+    bodyLight: Color(0xFFFFAB91),
+    mouth: Color(0xFF6A1B9A),
+    throat: Color(0xFF2A0045),
+  ),
+  // Java: 빨강. 입은 남색으로.
+  Breed.java: PlantPalette(
+    bodyDark: Color(0xFF8E0000),
+    body: Color(0xFFD32F2F),
+    bodyLight: Color(0xFFEF9A9A),
+    mouth: Color(0xFF283593),
+    throat: Color(0xFF0B1240),
+  ),
+  // C, C++, C#: 강철 회색
+  Breed.cFamily: PlantPalette(
+    bodyDark: Color(0xFF37474F),
+    body: Color(0xFF78909C),
+    bodyLight: Color(0xFFCFD8DC),
+  ),
+  // PHP: 라벤더
+  Breed.php: PlantPalette(
+    bodyDark: Color(0xFF4F5B93),
+    body: Color(0xFF8892BF),
+    bodyLight: Color(0xFFC5CAE9),
+  ),
 };
 
 PlantPalette paletteFor(Breed breed) => breedPalettes[breed]!;

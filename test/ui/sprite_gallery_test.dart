@@ -20,8 +20,13 @@ void main() {
         animateGallery: false,
       ),
     );
-    // 단계×컨디션 20 + 스타 10 + 덩굴·나이 6 + 단계×품종 30 + 풀옵션 6
-    expect(find.byType(PlantView), findsNWidgets(72));
+    // 단계×컨디션 20 + 스타 10 + 덩굴·나이 6 + 단계×품종 + 풀옵션(품종마다 1)
+    final breeds = Breed.values.length;
+    final stages = GrowthStage.values.length;
+    expect(
+      find.byType(PlantView),
+      findsNWidgets(36 + breeds * stages + breeds),
+    );
     expect(tester.takeException(), isNull);
   });
 

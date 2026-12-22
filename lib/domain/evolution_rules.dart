@@ -39,6 +39,13 @@ const Map<String, Breed> languageBreeds = {
   'TypeScript': Breed.javascript,
   'Rust': Breed.rust,
   'Go': Breed.go,
+  'Kotlin': Breed.kotlin,
+  'Swift': Breed.swift,
+  'Java': Breed.java,
+  'C': Breed.cFamily,
+  'C++': Breed.cFamily,
+  'C#': Breed.cFamily,
+  'PHP': Breed.php,
 };
 
 /// 희귀도 점수 공식의 계수와 상한.

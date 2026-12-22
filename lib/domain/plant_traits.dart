@@ -20,7 +20,19 @@ enum StarAdornment { none, bud, flower, flowerWithPollen, goldenAura }
 enum AgeMark { none, moss, thickRoots }
 
 /// 주 언어에 따른 품종(팔레트).
-enum Breed { dart, python, javascript, rust, go, basic }
+enum Breed {
+  dart,
+  python,
+  javascript,
+  rust,
+  go,
+  kotlin,
+  swift,
+  java,
+  cFamily,
+  php,
+  basic,
+}
 
 /// 희귀도.
 enum Rarity { common, rare, epic, legendary }

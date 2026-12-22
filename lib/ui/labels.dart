@@ -17,6 +17,11 @@ String breedLabel(Breed breed) => switch (breed) {
   Breed.javascript => 'JavaScript',
   Breed.rust => 'Rust',
   Breed.go => 'Go',
+  Breed.kotlin => 'Kotlin',
+  Breed.swift => 'Swift',
+  Breed.java => 'Java',
+  Breed.cFamily => 'C 계열',
+  Breed.php => 'PHP',
 };
 
 String conditionLabel(Condition c) => switch (c) {

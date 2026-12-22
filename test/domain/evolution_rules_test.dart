@@ -163,7 +163,19 @@ void main() {
     });
     test('Rust → rust', () => expect(breedFor('Rust'), Breed.rust));
     test('Go → go', () => expect(breedFor('Go'), Breed.go));
-    test('목록 밖 언어 → basic', () => expect(breedFor('Kotlin'), Breed.basic));
+    test('Kotlin → kotlin', () => expect(breedFor('Kotlin'), Breed.kotlin));
+    test('Swift → swift', () => expect(breedFor('Swift'), Breed.swift));
+    test('Java → java', () => expect(breedFor('Java'), Breed.java));
+    test('C/C++/C# → cFamily', () {
+      expect(breedFor('C'), Breed.cFamily);
+      expect(breedFor('C++'), Breed.cFamily);
+      expect(breedFor('C#'), Breed.cFamily);
+    });
+    test('PHP → php', () => expect(breedFor('PHP'), Breed.php));
+    test('목록 밖 언어 → basic', () => expect(breedFor('Haskell'), Breed.basic));
+    test('언어 이름은 GitHub 표기 그대로 (대소문자 구분)', () {
+      expect(breedFor('kotlin'), Breed.basic);
+    });
     test('null → basic', () => expect(breedFor(null), Breed.basic));
   });
 
