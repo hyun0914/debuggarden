@@ -17,7 +17,8 @@
 ## 내 GitHub 프로필에 Chomp 띄우기
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/hyun0914/hyun0914/main/debuggarden.svg" width="480" alt="Chomp 카드 예시 (hyun0914)">
+  <img src="https://raw.githubusercontent.com/hyun0914/hyun0914/main/debuggarden.svg" width="480" alt="Chomp 카드 예시"><br>
+  <sub>예시 카드입니다. 아래대로 하면 <b>내 유저명과 내 활동</b>으로 그려진 카드가 나옵니다.</sub>
 </p>
 
 GitHub 프로필 README에 내 Chomp 카드를 띄울 수 있습니다. 로그인이나 토큰은 필요 없습니다.
@@ -26,11 +27,18 @@ GitHub 프로필 README에 내 Chomp 카드를 띄울 수 있습니다. 로그�
 
 ### 1. 워크플로 파일 추가
 
-프로필 저장소(유저명과 같은 이름의 공개 저장소, 예: `octocat/octocat`)에서 **Add file → Create new file**을 누릅니다. 파일 이름을 `.github/workflows/debuggarden.yml`로 하고, 아래 내용을 그대로 붙여 넣고 커밋합니다.
+**내 프로필 저장소**(내 유저명과 같은 이름의 공개 저장소)에서 **Add file → Create new file**을 누릅니다. 파일 이름을 `.github/workflows/debuggarden.yml`로 하고, 아래 내용을 붙여 넣고 커밋합니다.
 
-- 바로가기: `https://github.com/<유저명>/<유저명>/new/main?filename=.github/workflows/debuggarden.yml` (`<유저명>`을 바꿔서 여세요. 기본 브랜치가 `master`라면 `main` 대신 `master`)
-- 프로필 저장소가 없다면 [새 저장소](https://github.com/new)를 유저명과 같은 이름, **Public**으로 만들고 **Add a README file**을 체크하세요.
-- YAML은 들여쓰기가 중요합니다. 통째로 복사해서 붙여 넣으세요.
+- 예를 들어 유저명이 `octocat`이면 프로필 저장소는 `octocat/octocat`이고, 아래 주소로 바로 열 수 있습니다. **`octocat` 두 군데를 내 유저명으로 바꿔서** 여세요.
+
+  ```
+  https://github.com/octocat/octocat/new/main?filename=.github/workflows/debuggarden.yml
+  ```
+
+  기본 브랜치가 `master`라면 주소의 `main`을 `master`로 바꾸세요.
+- 프로필 저장소가 없다면 [새 저장소](https://github.com/new)를 내 유저명과 같은 이름, **Public**으로 만들고 **Add a README file**을 체크하세요.
+- **YAML은 고칠 곳이 없습니다.** 내 유저명은 저장소 주인 이름(`github.repository_owner`)으로 자동으로 들어갑니다. `uses: hyun0914/debuggarden@main`은 카드를 그리는 Action의 위치라서 바꾸면 안 됩니다.
+- 들여쓰기가 중요하니 통째로 복사해서 붙여 넣으세요.
 
 ```yaml
 name: Debuggarden
@@ -49,9 +57,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - uses: hyun0914/debuggarden@main
+      - uses: hyun0914/debuggarden@main # 그대로 두세요 (카드를 그리는 Action)
         with:
-          username: ${{ github.repository_owner }}
+          username: ${{ github.repository_owner }} # 내 유저명이 자동으로 들어감
           output: debuggarden.svg
 
       - name: Commit card
@@ -73,7 +81,10 @@ jobs:
 
 ### 3. README에 카드 넣기
 
-프로필 `README.md`의 원하는 위치에 아래를 넣습니다.
+내 프로필 `README.md`의 원하는 위치에 아래를 **그대로** 넣습니다. 고칠 곳은 없습니다.
+
+- `./debuggarden.svg`는 2번에서 내 저장소에 만들어진 **내 카드 파일**입니다.
+- 링크(`hyun0914/debuggarden`)는 카드를 누르면 Debuggarden 소개로 가는 주소입니다.
 
 ```html
 <a href="https://github.com/hyun0914/debuggarden">
@@ -101,9 +112,9 @@ jobs:
 
 Debuggarden has no image server, so a GitHub Action draws `debuggarden.svg` every day and commits it to your profile repo. No login or token is needed.
 
-1. In your profile repo (`<user>/<user>`), create `.github/workflows/debuggarden.yml` with the [workflow above](#1-워크플로-파일-추가) (copy it as is).
+1. In **your** profile repo (named after your username, e.g. `octocat/octocat`), create `.github/workflows/debuggarden.yml` with the [workflow above](#1-워크플로-파일-추가). Copy it as is: your username is filled in automatically from `github.repository_owner`, and `hyun0914/debuggarden@main` is where the Action lives, so keep it.
 2. Open **Actions → Debuggarden → Run workflow** once. After 1–2 minutes, `debuggarden.svg` appears in the repo.
-3. Add the card to your profile `README.md`:
+3. Add the card to your profile `README.md` as is. `./debuggarden.svg` is your own card file, and the link points to this project:
 
    ```html
    <a href="https://github.com/hyun0914/debuggarden"><img src="./debuggarden.svg" width="480" alt="My Chomp"></a>
