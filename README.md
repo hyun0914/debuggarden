@@ -11,8 +11,79 @@
 </p>
 
 <p align="center">
-  <a href="#english">English</a> · <a href="#어떤-서비스인가요">한국어</a>
+  <a href="#내-github-프로필에-chomp-띄우기">내 프로필에 띄우기</a> · <a href="#english">English</a> · <a href="#어떤-서비스인가요">한국어</a>
 </p>
+
+## 내 GitHub 프로필에 Chomp 띄우기
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/hyun0914/hyun0914/main/debuggarden.svg" width="480" alt="Chomp 카드 예시 (hyun0914)">
+</p>
+
+GitHub 프로필 README에 내 Chomp 카드를 띄울 수 있습니다. 로그인이나 토큰은 필요 없습니다.
+
+> **링크 한 줄로 끝나지 않는 이유**: Git Animals 같은 서비스는 서버가 그때그때 그림을 그려 줍니다. Debuggarden은 서버가 없어서, **GitHub Actions가 매일 카드 파일(`debuggarden.svg`)을 만들어 내 저장소에 넣어 줍니다.** 그래서 워크플로 파일 하나를 먼저 추가해야 합니다. 한 번만 하면 그 뒤로는 알아서 갱신됩니다.
+
+### 1. 워크플로 파일 추가
+
+프로필 저장소(유저명과 같은 이름의 공개 저장소, 예: `octocat/octocat`)에서 **Add file → Create new file**을 누릅니다. 파일 이름을 `.github/workflows/debuggarden.yml`로 하고, 아래 내용을 그대로 붙여 넣고 커밋합니다.
+
+- 바로가기: `https://github.com/<유저명>/<유저명>/new/main?filename=.github/workflows/debuggarden.yml` (`<유저명>`을 바꿔서 여세요. 기본 브랜치가 `master`라면 `main` 대신 `master`)
+- 프로필 저장소가 없다면 [새 저장소](https://github.com/new)를 유저명과 같은 이름, **Public**으로 만들고 **Add a README file**을 체크하세요.
+- YAML은 들여쓰기가 중요합니다. 통째로 복사해서 붙여 넣으세요.
+
+```yaml
+name: Debuggarden
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # 매일 09:00 (KST)
+  workflow_dispatch: # Actions 탭에서 바로 실행
+
+permissions:
+  contents: write # 만든 카드를 커밋하기 위해
+
+jobs:
+  chomp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: hyun0914/debuggarden@main
+        with:
+          username: ${{ github.repository_owner }}
+          output: debuggarden.svg
+
+      - name: Commit card
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add debuggarden.svg
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "chore: Chomp 카드 갱신"
+            git push
+          fi
+```
+
+### 2. 한 번 실행
+
+**Actions** 탭 → 왼쪽의 **Debuggarden** → **Run workflow**를 누릅니다. 1~2분 뒤 초록 체크가 뜨면 저장소에 `debuggarden.svg`가 생깁니다.
+
+### 3. README에 카드 넣기
+
+프로필 `README.md`의 원하는 위치에 아래를 넣습니다.
+
+```html
+<a href="https://github.com/hyun0914/debuggarden">
+  <img src="./debuggarden.svg" width="480" alt="내 Chomp">
+</a>
+```
+
+> 2번을 하기 전에는 카드가 `?`나 깨진 이미지로 보입니다. 정상이고, 첫 실행이 끝나면 보입니다.
+
+카드가 어떻게 자라는지는 [Chomp는 이렇게 자라요](#chomp는-이렇게-자라요), 자세한 동작은 [프로필 카드: 알아둘 점](#프로필-카드-알아둘-점)을 보세요.
 
 ---
 
@@ -23,8 +94,24 @@
 - **Just a username**: no login or token. It uses only the public, unauthenticated GitHub REST API.
 - **Grows with activity**: commits set the growth stage, recent pushes set its mood, stars grow flowers (up to a golden aura), followers add vines, account age adds moss and roots, and the main language picks the color breed.
 - **Shareable**: `?user=<name>` links open a result directly, and the card can be saved as a PNG (or shared on mobile).
-- **On your GitHub profile**: a GitHub Action redraws your Chomp as an SVG card every day for your profile README. See [GitHub 프로필에 Chomp 띄우기](#github-프로필에-chomp-띄우기) for the workflow.
+- **On your GitHub profile**: a GitHub Action redraws your Chomp as an SVG card every day for your profile README (see below).
 - **Code-drawn art**: every sprite is a character grid drawn with `CustomPainter`, with no image assets. Built with Flutter Web, with no backend and no database.
+
+### Put Chomp on your GitHub profile
+
+Debuggarden has no image server, so a GitHub Action draws `debuggarden.svg` every day and commits it to your profile repo. No login or token is needed.
+
+1. In your profile repo (`<user>/<user>`), create `.github/workflows/debuggarden.yml` with the [workflow above](#1-워크플로-파일-추가) (copy it as is).
+2. Open **Actions → Debuggarden → Run workflow** once. After 1–2 minutes, `debuggarden.svg` appears in the repo.
+3. Add the card to your profile `README.md`:
+
+   ```html
+   <a href="https://github.com/hyun0914/debuggarden"><img src="./debuggarden.svg" width="480" alt="My Chomp"></a>
+   ```
+
+The image looks broken until the first run finishes. The card is refreshed daily at 00:00 UTC, and only changes are committed.
+
+### Run the web app
 
 ```bash
 flutter pub get
@@ -80,59 +167,11 @@ Data limits: unauthenticated requests are limited to 60 per hour per IP, and eac
 - **저장소 100개 초과**: 첫 100개만 집계하고, 화면에 그 사실을 표시합니다.
 - **공유 미리보기**: Flutter Web은 링크 공유 시 유저별 미리보기 이미지(OG 이미지)를 만들 수 없습니다. 대신 PNG 저장 기능을 제공합니다.
 
-## GitHub 프로필에 Chomp 띄우기
+## 프로필 카드: 알아둘 점
 
-GitHub Actions가 매일 Chomp 카드(SVG)를 새로 그려 프로필 README에 보여줍니다. 서버도 토큰도 필요 없습니다. 카드는 웹과 같은 스프라이트로 그리고, 활기참일 때는 움직입니다.
-
-1. 내 유저명과 같은 이름의 프로필 저장소(예: `octocat/octocat`)에 `.github/workflows/debuggarden.yml`을 만듭니다.
-
-   ```yaml
-   name: Debuggarden
-
-   on:
-     schedule:
-       - cron: "0 0 * * *" # 매일 09:00 (KST)
-     workflow_dispatch: # Actions 탭에서 바로 실행
-
-   permissions:
-     contents: write # 만든 카드를 커밋하기 위해
-
-   jobs:
-     chomp:
-       runs-on: ubuntu-latest
-       steps:
-         - uses: actions/checkout@v6
-
-         - uses: hyun0914/debuggarden@main
-           with:
-             username: ${{ github.repository_owner }}
-             output: debuggarden.svg
-
-         - name: Commit card
-           run: |
-             git config user.name "github-actions[bot]"
-             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-             git add debuggarden.svg
-             if git diff --cached --quiet; then
-               echo "변경 없음"
-             else
-               git commit -m "chore: Chomp 카드 갱신"
-               git push
-             fi
-   ```
-
-2. Actions 탭에서 **Debuggarden** 워크플로를 한 번 직접 실행합니다.
-3. 프로필 `README.md`에 카드를 넣습니다.
-
-   ```markdown
-   [![내 Chomp](./debuggarden.svg)](https://github.com/hyun0914/debuggarden)
-   ```
-
-알아둘 점:
-
-- 카드는 하루에 한 번 갱신됩니다. 모습이 바뀌지 않은 날은 커밋하지 않습니다.
+- 카드는 하루에 한 번(09:00 KST) 갱신됩니다. 모습이 바뀌지 않은 날은 커밋하지 않습니다. 바로 갱신하려면 **Run workflow**를 다시 누르세요.
 - 생성 스크립트도 웹과 마찬가지로 토큰 없이 공개 API를 부릅니다. 워크플로의 `contents: write` 권한은 카드를 커밋할 때만 씁니다.
-- 실행 환경의 IP가 호출 제한에 걸려 일부 데이터(커밋 수 등)를 못 불러오면, 이미 있는 카드를 근사치로 덮어쓰지 않고 그대로 둡니다. 프로필 자체를 못 불러오면 그날 실행은 실패로 끝납니다.
+- 실행 환경의 IP가 호출 제한에 걸려 일부 데이터(커밋 수 등)를 못 불러오면, 이미 있는 카드를 근사치로 덮어쓰지 않고 그대로 둡니다. 프로필 자체를 못 불러오면 그날 실행은 실패로 끝나고 GitHub가 메일로 알려줍니다.
 - 로컬에서 만들어 보려면:
 
   ```bash
