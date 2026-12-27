@@ -11,6 +11,10 @@
 </p>
 
 <p align="center">
+  <a href="https://hyun0914.github.io/debuggarden/"><b>🌱 바로 써 보기 → hyun0914.github.io/debuggarden</b></a>
+</p>
+
+<p align="center">
   <a href="#내-github-프로필에-chomp-띄우기">내 프로필에 띄우기</a> · <a href="#english">English</a> · <a href="#어떤-서비스인가요">한국어</a>
 </p>
 
@@ -21,7 +25,7 @@
   <sub>예시 카드입니다. 아래대로 하면 <b>내 유저명과 내 활동</b>으로 그려진 카드가 나옵니다.</sub>
 </p>
 
-GitHub 프로필 README에 내 Chomp 카드를 띄울 수 있습니다. 로그인이나 토큰은 필요 없습니다.
+GitHub 프로필 README에 내 Chomp 카드를 띄울 수 있습니다. 로그인이나 토큰은 필요 없습니다. 먼저 [웹사이트](https://hyun0914.github.io/debuggarden/)에서 유저명을 넣어 내 Chomp가 어떻게 생겼는지 볼 수 있습니다.
 
 > **링크 한 줄로 끝나지 않는 이유**: Git Animals 같은 서비스는 서버가 그때그때 그림을 그려 줍니다. Debuggarden은 서버가 없어서, **GitHub Actions가 매일 카드 파일(`debuggarden.svg`)을 만들어 내 저장소에 넣어 줍니다.** 그래서 워크플로 파일 하나를 먼저 추가해야 합니다. 한 번만 하면 그 뒤로는 알아서 갱신됩니다.
 
@@ -84,10 +88,11 @@ jobs:
 내 프로필 `README.md`의 원하는 위치에 아래를 **그대로** 넣습니다. 고칠 곳은 없습니다.
 
 - `./debuggarden.svg`는 2번에서 내 저장소에 만들어진 **내 카드 파일**입니다.
-- 링크(`hyun0914/debuggarden`)는 카드를 누르면 Debuggarden 소개로 가는 주소입니다.
+- 링크는 카드를 누르면 열리는 Debuggarden 웹사이트입니다.
+- (선택) 링크 끝에 `?user=내유저명`을 붙이면, 카드를 누른 사람이 바로 내 Chomp 화면을 봅니다. 예: `https://hyun0914.github.io/debuggarden/?user=octocat`
 
 ```html
-<a href="https://github.com/hyun0914/debuggarden">
+<a href="https://hyun0914.github.io/debuggarden/">
   <img src="./debuggarden.svg" width="480" alt="내 Chomp">
 </a>
 ```
@@ -100,7 +105,7 @@ jobs:
 
 ## English
 
-**Debuggarden** turns a GitHub profile into a pixel-art, bug-eating plant named **Chomp**.
+**Debuggarden** turns a GitHub profile into a pixel-art, bug-eating plant named **Chomp**. Try it at **[hyun0914.github.io/debuggarden](https://hyun0914.github.io/debuggarden/)**.
 
 - **Just a username**: no login or token. It uses only the public, unauthenticated GitHub REST API.
 - **Grows with activity**: commits set the growth stage, recent pushes set its mood, stars grow flowers (up to a golden aura), followers add vines, account age adds moss and roots, and the main language picks the color breed.
@@ -117,7 +122,7 @@ Debuggarden has no image server, so a GitHub Action draws `debuggarden.svg` ever
 3. Add the card to your profile `README.md` as is. `./debuggarden.svg` is your own card file, and the link points to this project:
 
    ```html
-   <a href="https://github.com/hyun0914/debuggarden"><img src="./debuggarden.svg" width="480" alt="My Chomp"></a>
+   <a href="https://hyun0914.github.io/debuggarden/"><img src="./debuggarden.svg" width="480" alt="My Chomp"></a>
    ```
 
 The image looks broken until the first run finishes. The card is refreshed daily at 00:00 UTC, and only changes are committed.
@@ -221,7 +226,9 @@ flutter test tool/generate_icons.dart   # web/favicon.png, web/icons/*.png 를 �
 
 ## 배포
 
-`build/web/`을 정적 호스팅(GitHub Pages, Netlify, Firebase Hosting 등)에 올리면 됩니다.
+`main`에 푸시하면 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)이 `flutter analyze`와 `flutter test`를 통과한 뒤 GitHub Pages(`/debuggarden/`)에 자동으로 배포합니다. 문서(`.md`)만 바뀐 푸시는 건너뛰고, Actions 탭에서 **Deploy web → Run workflow**로 직접 배포할 수도 있습니다.
+
+다른 정적 호스팅(Netlify, Firebase Hosting 등)에 올릴 때는 `build/web/`을 올리면 됩니다.
 
 - 주소의 경로는 항상 `/`이고 쿼리(`?user=`)만 바뀝니다. 그래서 서버에 SPA rewrite 설정을 하지 않아도 됩니다.
 - 하위 경로에 올릴 때는 그 경로를 `--base-href`로 지정합니다.
@@ -249,6 +256,7 @@ lib/
 tool/generate_icons.dart    # 아이콘 생성기
 tool/generate_readme_card.dart  # 프로필 README용 SVG 카드 생성기
 action.yml                  # 위 생성기를 돌리는 GitHub Action
+.github/workflows/deploy.yml  # GitHub Pages 자동 배포
 test/                       # 도메인·데이터·UI 테스트
 ```
 
